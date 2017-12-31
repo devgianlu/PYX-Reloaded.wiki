@@ -7,6 +7,8 @@ All the communication with the server is made using POST requests. The server ha
 
 The request parameters must be encoded in the body accordingly to `application/x-www-form-urlencoded`. The response is a JSON object. A response may be sent with any status code so better check that.
 
+It's important to preserve cookies between requests as a `PYX-Session` cookie is set during the register operation to maintain the session.
+
 ## **AjaxServlet**
 
 Every request to AjaxServlet must contain an operation code, specified with "o". Here are all the currently available codes:
@@ -41,4 +43,9 @@ Example request (register with nickname "test"):
     POST /AjaxServlet HTTP/1.1
     
     o=r&n=test
+
+
+## **LongPollServlet**
+
+This endpoint is used by the server to send events to the client. As soon as the client is registered, it has to start making requests, the server holds the request until some data is available. When the client has finished receiving the data, it must launch another request immediately.
 
