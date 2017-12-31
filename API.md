@@ -1,6 +1,3 @@
-API
-===
-
 All the communication with the server is made using POST requests. The server has two main endpoints:
 * AjaxServlet
 * LongPollServlet
